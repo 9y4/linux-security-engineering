@@ -1,23 +1,32 @@
-# Day 06 — Security Logging
 
-**Status:** Documentation Pending
+# Day 06 — Linux Security Logs
 
-## Overview
+Analyzed Linux authentication logs using journalctl and awk.
 
-## Objectives
+## Log Analysis
 
-## Lab Environment
+```bash
+sudo journalctl -b --no-pager -o short-iso \
+  -g 'pam_unix\(.*:auth\): authentication failure'
+```
 
-## Technical Concepts
+## Event Counting
 
-## Implementation
+```bash
+awk -F'[()]' '{print $2}' | sort | uniq -c
+```
 
-## Security Controls
+## Results
 
-## Validation & Evidence
+- lightdm: 1 failure
+- polkit: 2 failures
+- sudo: 1 failure
+- Total: 4 failures
 
-## Troubleshooting
+Authentication failures were detected, but there was insufficient evidence of an attack.
 
-## Lessons Learned
+## Evidence
 
-## References
+![Authentication Logs](evidence/Lab_day6.png)
+
+![Failed Authentication Report](evidence/Lab_day6_2.png)
